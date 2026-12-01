@@ -6,12 +6,13 @@
   "status": "Active",
   "category": "Dashboard",
   "stack": "React \u00b7 Express \u00b7 PostgreSQL",
-  "description": "Jellyfin analytics and media-control dashboard for sessions, users, libraries, statistics, queues, and webhooks.",
+  "description": "Jellyfin analytics and media-control dashboard for live sessions, users, libraries, statistics, download queues, calendars, webhooks, and backups.",
   "docs": "/docs/JellyGlance/",
-  "repository": "https://github.com/Nerdy-Technician/JellyGlance",
-  "github": "Nerdy-Technician/JellyGlance",
+  "repository": "https://github.com/JellyGlance/Server",
+  "github": "JellyGlance/Server",
   "preview": "/screenshots/jellyglance/home.webp",
-  "featured": true
+  "featured": true,
+  "live": "https://jellyglance.com/"
  },
  {
   "name": "NerdyPress",
@@ -100,7 +101,7 @@
   "status": "Active",
   "category": "Notifications",
   "stack": "TypeScript \u00b7 Node \u00b7 Docker",
-  "description": "A tiny SMTP server for apps that can only shout by email: it routes every message to Gotify, ntfy, Pushover or Apprise.",
+  "description": "A tiny SMTP server for apps that can only shout by email: it routes alerts to Gotify, ntfy, Pushover, Discord, Slack, Telegram, Apprise or any webhook.",
   "docs": "/projects/MailBeacon/",
   "repository": "https://github.com/Nerdy-Technician/MailBeacon",
   "github": "Nerdy-Technician/MailBeacon",

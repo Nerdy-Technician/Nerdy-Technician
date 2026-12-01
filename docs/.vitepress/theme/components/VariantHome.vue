@@ -3,11 +3,14 @@ import { computed, onMounted, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { MODE } from '../variant'
 import SPECS from '../specs.json'
-import LIVE from '../live.json'
+import PROJECTS from '../projects.json'
+import { live, refreshLive, fmtDate, freshness, buildAsOf } from '../useLive'
 const { frontmatter } = useData()
 const hero = computed(() => frontmatter.value.hero || {})
+const projBySlug = Object.fromEntries((PROJECTS as any[]).map((p) => [p.slug, p]))
+const projOf = (link?: string) => projBySlug[(link || '').match(/^\/projects\/([^/]+)\//)?.[1] || '']
 const feats = computed(() => (frontmatter.value.features || []).map((f: any, i: number) => ({
-  ...f, n: String(i + 1).padStart(2, '0'),
+  ...f, details: projOf(f.link)?.description || f.details, n: String(i + 1).padStart(2, '0'),
   href: f.link?.startsWith('/') ? withBase(f.link) : f.link,
   img: typeof f.icon === 'object' ? (f.icon.src.startsWith('/') ? withBase(f.icon.src) : f.icon.src) : null,
   emoji: typeof f.icon === 'string' ? f.icon : null,
@@ -29,7 +32,7 @@ const nodePos = (i: number, n: number) => { const a = (i / n) * Math.PI * 2 - Ma
 const hot = ref(-1)
 const nodeState = (t: string) => { const h = live.health?.[t]; return !h ? 'na' : h.ok ? 'up' : 'down' }
 const stateLabel = { up: 'UP', down: 'DOWN', na: '' } as any
-const stateTitle = (t: string) => { const h = live.health?.[t]; return !h ? 'No public live service to check' : (h.ok ? 'Public site returned HTTP ' : 'Public site check failed, HTTP ') + h.status + ' at build (' + fmtDate(live.asOf) + ')' }
+const stateTitle = (t: string) => { const h = live.health?.[t]; return !h ? 'No public live service to check' : (h.ok ? 'Public site returned HTTP ' : 'Public site check failed, HTTP ') + h.status + ' at build (' + fmtDate(buildAsOf) + ')' }
 const blurb = (d: string) => { if (!d) return ''; const s = d.split(/(?<=\.)\s/)[0]; return s.length > 96 ? s.slice(0, 93).replace(/[\s,;]+\S*$/, '') + '…' : s }
 const sweepAt = (i: number, n: number) => { const p = nodePos(i, n); let a = Math.atan2((p.x - 50), -(p.y - 50) * 0.78) * 180 / Math.PI; if (a < 0) a += 360; return (a / 360 * 9) + 's' }
 const legendIn = ref(false)
@@ -45,19 +48,20 @@ onMounted(() => {
   const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { legendIn.value = true; io.disconnect() } }, { threshold: 0.12 })
   io.observe(el)
 })
-const live: any = LIVE
+onMounted(refreshLive)
 const up = (t: string) => !!live.health?.[t]?.ok
-const fmtDate = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' })
+const jgRel = computed(() => live.releases?.JellyGlance || live.jellyglanceRelease)
 const stats = computed(() => [
   { v: live.publicRepos, k: 'Public repos', s: 'github.com/Nerdy-Technician', href: 'https://github.com/Nerdy-Technician?tab=repositories' },
-  { v: live.stars, k: 'Stars on owned repos', s: live.ownedRepos + ' non-fork repos', href: 'https://github.com/Nerdy-Technician?tab=repositories' },
+  { v: live.stars, k: 'Stars across my repos', s: live.ownedRepos + ' own repos' + (live.externalRepos?.length ? ' + ' + live.externalRepos.join(', ') : ''), href: 'https://github.com/Nerdy-Technician?tab=repositories' },
   { v: live.pushEvents30, k: 'Public pushes · 30 days', s: 'GitHub public events', href: 'https://github.com/Nerdy-Technician' },
-  live.repos?.JellyGlance && { v: live.repos.JellyGlance.stars, k: 'JellyGlance stars', s: 'JellyGlance/Server', href: live.repos.JellyGlance.url },
-  live.jellyglanceRelease && { v: live.jellyglanceRelease.tag, k: 'Latest JellyGlance release', s: fmtDate(live.jellyglanceRelease.date), href: live.jellyglanceRelease.url }
+  live.repos?.JellyGlance && { v: live.repos.JellyGlance.stars, k: 'JellyGlance stars', s: live.repos.JellyGlance.fullName || 'JellyGlance/Server', href: live.repos.JellyGlance.url },
+  jgRel.value && { v: jgRel.value.tag, k: 'Latest JellyGlance release', s: fmtDate(jgRel.value.date), href: jgRel.value.url }
 ].filter(Boolean))
 const spot = computed(() => {
-  const j = feats.value.find((f: any) => f.title === 'JellyGlance'), m = feats.value.find((f: any) => f.title === 'MailBeacon')
-  return { j, m, js: j && spec(j), ms: m && spec(m) }
+  const j = feats.value.find((f: any) => f.title === 'JellyGlance')
+  const m = projects.value.filter((f: any) => f !== j && live.repos?.[f.title]?.pushed).sort((a: any, b: any) => Date.parse(live.repos[b.title].pushed) - Date.parse(live.repos[a.title].pushed))[0]
+  return { j, m, js: j && spec(j), ms: m && spec(m), mPushed: m && live.repos[m.title].pushed }
 })
 // boot sequence (once per session, skippable, never with reduced motion)
 const boot = ref(false), bootLines = ref<string[]>([]), bootCur = ref('')
@@ -173,14 +177,14 @@ const words = computed(() => String(hero.value.name || '').split(' '))
           <div class="bp-hub"><i class="bp-ring" aria-hidden="true"></i><i class="bp-ring r2" aria-hidden="true"></i><img width="110" height="110" fetchpriority="high" :src="avatar" :alt="hero.image?.alt" /><span>core · online</span></div>
           <a v-for="(f, i) in feats" :key="f.title" :href="f.href" class="bp-node" :class="['st-' + nodeState(f.title), { 'is-hot': hot === i, 'tip-r': nodePos(i, feats.length).x > 55, 'tip-l': nodePos(i, feats.length).x < 45 }]" :aria-label="f.title + ', ' + (nodeState(f.title) === 'na' ? '' : stateLabel[nodeState(f.title)].toLowerCase() + ' – ') + blurb(f.details)" @mouseenter="hot = i" @mouseleave="hot = -1" @focus="hot = i" @blur="hot = -1" :style="{ left: nodePos(i, feats.length).x + '%', top: nodePos(i, feats.length).y + '%', '--i': i, '--sw': sweepAt(i, feats.length) }">
             <i class="bp-ping" aria-hidden="true"></i><span class="bp-ico"><img v-if="f.img" :src="f.img" :alt="f.alt" /><span v-else>{{ f.emoji }}</span></span><strong>{{ f.title }}</strong><small>node-{{ f.n }}</small><em v-if="nodeState(f.title) !== 'na'" class="bp-st" :title="stateTitle(f.title)"><i></i>{{ stateLabel[nodeState(f.title)] }}</em><span class="bp-tip" aria-hidden="true">{{ blurb(f.details) }}</span></a></div></section>
-      <section class="bp-stats" aria-label="GitHub stats"><a v-for="x in stats" :key="x.k" :href="x.href" target="_blank" rel="noopener"><b>{{ x.v }}</b><span>{{ x.k }}</span><small>{{ x.s }}</small></a><p class="bp-asof">as of {{ fmtDate(live.asOf) }} · public GitHub API, fetched at build</p></section>
+      <section class="bp-stats" aria-label="GitHub stats"><a v-for="x in stats" :key="x.k" :href="x.href" target="_blank" rel="noopener"><b>{{ x.v }}</b><span>{{ x.k }}</span><small>{{ x.s }}</small></a><p class="bp-asof" :class="{ 'is-live': live.source === 'live' }">{{ freshness() }}</p></section>
       <section v-if="spot.j" class="bp-spot" aria-label="Featured project"><h2><span>Featured / spotlight</span><i class="bp-ruler" aria-hidden="true"></i></h2>
         <div class="bp-spot-grid"><article class="bp-spot-main"><figure><img :src="withBase('/screenshots/jellyglance/home.webp')" alt="JellyGlance dashboard home screen" loading="lazy" width="1600" height="900" /><figcaption>FIG. 01 · JellyGlance dashboard</figcaption></figure>
           <div class="bp-spot-copy"><small>node-{{ spot.j.n }} · {{ spot.js?.category }}<template v-if="up('JellyGlance')"> · <i class="bp-dot"></i> live</template></small><h3>{{ spot.j.title }}</h3><p>{{ spot.j.details }}</p>
-            <ul class="bp-chips"><li v-for="c in spot.js?.chips || []" :key="c">{{ c }}</li><li v-if="live.jellyglanceRelease">{{ live.jellyglanceRelease.tag }}</li></ul>
+            <ul class="bp-chips"><li v-for="c in spot.js?.chips || []" :key="c">{{ c }}</li><li v-if="jgRel">{{ jgRel.tag }}</li></ul>
             <nav class="bp-spot-btns"><a class="pri" href="https://jellyglance.com/" target="_blank" rel="noopener">Live site ↗</a><a :href="spot.js?.docs || spot.j.href">Docs</a><a href="https://docs.jellyglance.com/" target="_blank" rel="noopener">Live docs ↗</a><a :href="live.repos?.JellyGlance?.url || spot.js?.repository" target="_blank" rel="noopener">Repo ↗</a></nav></div></article>
-          <article v-if="spot.m" class="bp-spot-side"><img :src="spot.m.img" :alt="spot.m.alt" width="64" height="64" /><small>node-{{ spot.m.n }} · {{ spot.ms?.category }}</small><h3>{{ spot.m.title }}</h3><p>{{ spot.m.details }}</p><ul class="bp-chips"><li v-for="c in spot.ms?.chips || []" :key="c">{{ c }}</li></ul>
-            <nav class="bp-spot-btns"><a class="pri" :href="spot.m.href">Overview</a><a :href="spot.ms?.repository" target="_blank" rel="noopener">Repo ↗</a></nav></article></div></section>
+          <article v-if="spot.m" class="bp-spot-side"><img :src="spot.m.img" :alt="spot.m.alt" width="64" height="64" /><small>recently updated · {{ fmtDate(spot.mPushed) }}</small><h3>{{ spot.m.title }}</h3><p>{{ spot.m.details }}</p><ul class="bp-chips"><li v-for="c in spot.ms?.chips || []" :key="c">{{ c }}</li></ul>
+            <nav class="bp-spot-btns"><a class="pri" :href="spot.m.href">Overview</a><a :href="live.repos?.[spot.m.title]?.url || spot.ms?.repository" target="_blank" rel="noopener">Repo ↗</a></nav></article></div></section>
       <section ref="legendEl" class="bp-legend" :class="{ 'is-in': legendIn }"><h2><span>Legend / node specs</span><i class="bp-ruler" aria-hidden="true"></i><em>{{ feats.length }} nodes</em></h2>
         <div class="bp-specs"><article v-for="(f, i) in feats" :key="f.title" class="bp-spec" :class="{ 'is-hot': hot === i }" :style="{ '--i': i }" @mouseenter="hot = i" @mouseleave="hot = -1">
           <header><span class="bp-spec-ic"><img v-if="f.img" :src="f.img" :alt="f.alt" /><span v-else>{{ f.emoji }}</span></span>

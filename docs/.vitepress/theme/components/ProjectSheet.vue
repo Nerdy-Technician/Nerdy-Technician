@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useData, withBase } from 'vitepress'
 import projects from '../projects.json'
-import live from '../live.json'
+import { live, refreshLive, fmtDate, buildAsOf } from '../useLive'
 const props = defineProps<{ part: 'top' | 'bottom' }>()
+onMounted(refreshLive)
 const { page } = useData()
 const slug = computed(() => page.value.relativePath.split('/')[1])
 const idx = computed(() => projects.findIndex((p: any) => p.slug === slug.value))
@@ -11,15 +12,15 @@ const p: any = computed(() => projects[idx.value])
 const n = projects.length
 const prev = computed(() => projects[(idx.value - 1 + n) % n] as any)
 const next = computed(() => projects[(idx.value + 1) % n] as any)
-const h: any = computed(() => (live as any).health[p.value?.name])
-const r: any = computed(() => (live as any).repos[p.value?.name])
-const rel = computed(() => (p.value?.name === 'JellyGlance' ? (live as any).jellyglanceRelease : null))
+const h: any = computed(() => live.health?.[p.value?.name])
+const r: any = computed(() => live.repos?.[p.value?.name])
+const rel: any = computed(() => live.releases?.[p.value?.name] || (p.value?.name === 'JellyGlance' ? live.jellyglanceRelease : null))
 const liveUrl = computed(() => p.value?.live || (h.value?.ok ? h.value.url : null))
 const repoUrl = computed(() => r.value?.url || p.value?.repository)
 const docs = computed(() => (p.value?.docs && !p.value.docs.startsWith('/projects/') ? p.value.docs : null))
 const stack = computed(() => (p.value?.stack || '').split('·').map((s: string) => s.trim()).filter(Boolean))
-const asOf = new Date((live as any).asOf).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+const asOf = fmtDate(buildAsOf)
+const fmt = fmtDate
 </script>
 <template>
   <div v-if="p && part === 'top'" class="ps">

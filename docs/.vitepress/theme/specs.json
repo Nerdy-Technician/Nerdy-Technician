@@ -4,8 +4,8 @@
   "category": "Dashboard",
   "stack": "React \u00b7 Express \u00b7 PostgreSQL",
   "docs": "/docs/JellyGlance/",
-  "repository": "https://github.com/Nerdy-Technician/JellyGlance",
-  "live": ""
+  "repository": "https://github.com/JellyGlance/Server",
+  "live": "https://jellyglance.com/"
  },
  "NerdyPress": {
   "status": "Active",

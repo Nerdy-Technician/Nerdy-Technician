@@ -61,7 +61,7 @@ body, .VPContent, .VPSidebar, .VPLocalNav { background-color: #1e1e1e !important
 .vp-doc h1{font-family:'Barlow Condensed'!important;font-weight:700!important;text-transform:uppercase;font-size:52px!important;border:1px solid #c90000;padding:12px 18px!important;display:inline-block}
 .vp-doc h2{counter-increment:ref;font-family:'Barlow Condensed'!important}.vp-doc h2::before{content:'REF-' counter(ref,decimal-leading-zero) ' / ';font-family:'Share Tech Mono';color:#ff4d4d;font-size:14px}
 .vp-doc h3{font-family:'Share Tech Mono'!important;color:#ff4d4d}
-.vp-doc a{color:#fff!important;text-decoration:none!important;border-bottom:1px solid #c90000}.vp-doc a::after{content:' ⌁';color:#ff4d4d}
+.vp-doc a{color:#fff!important;text-decoration:none!important;border-bottom:1px solid #c90000}.vp-doc :is(p,li,td,th,blockquote)>a:not([class])::after{content:' ⌁';color:#ff4d4d}
 .vp-doc ul{list-style:none;padding-left:1.4em}.vp-doc ul>li::before{content:'◇';color:#ff4d4d;margin-left:-1.4em;margin-right:.5em}
 .vp-doc blockquote{border:1px dashed #c90000!important;background:#1e1e1ecc!important;font-family:'Share Tech Mono';position:relative}.vp-doc blockquote::before{content:'NOTE';position:absolute;top:-10px;left:12px;background:#1e1e1e;color:#ff4d4d;font-size:11px;padding:0 6px}
 .custom-block{border-radius:0!important;border:1px dashed #c90000!important;background:#1e1e1ecc!important}.custom-block-title{font-family:'Share Tech Mono';text-transform:uppercase}
@@ -523,3 +523,4 @@ html body { background-color: #1e1e1e !important; background-image: linear-gradi
 .bp-node.tip-r .bp-tip { left: auto; right: 0; translate: 0 4px; } .bp-node.tip-l .bp-tip { left: 0; translate: 0 4px; }
 .bp-node.tip-r.is-hot .bp-tip, .bp-node.tip-r:hover .bp-tip, .bp-node.tip-l.is-hot .bp-tip, .bp-node.tip-l:hover .bp-tip { translate: 0 0; }
 .bp-node .bp-tip { width: 100%; box-sizing: border-box; min-width: 168px; }
+.bp-asof.is-live::before { content: "● "; color: #ff4d4d; }

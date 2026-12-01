@@ -74,7 +74,7 @@ export default defineConfig({
             { text: 'Documentation', link: '/docs/JellyGlance/' },
             { text: 'Live Docs', link: 'https://docs.jellyglance.com/' },
             { text: 'Live Project', link: 'https://jellyglance.com/' },
-            { text: 'Repository', link: 'https://github.com/Nerdy-Technician/JellyGlance' },
+            { text: 'Repository', link: 'https://github.com/JellyGlance/Server' },
           ]
         }
       ],
@@ -152,7 +152,7 @@ export default defineConfig({
             { text: 'Project Page', link: '/projects/JellyGlance/' },
             { text: 'Live Docs', link: 'https://docs.jellyglance.com/' },
             { text: 'Live Project', link: 'https://jellyglance.com/' },
-            { text: 'Repository', link: 'https://github.com/Nerdy-Technician/JellyGlance' },
+            { text: 'Repository', link: 'https://github.com/JellyGlance/Server' },
           ]
         }
       ],

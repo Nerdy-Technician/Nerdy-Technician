@@ -79,17 +79,11 @@ features:
     link: /projects/BoilerPlates/
     linkText: View Project
 
-  - icon: 🧰
-    title: CV & Expertise
-    details: Practical experience across endpoint management, automation, systems deployment, and security awareness.
-    link: /cv/
-    linkText: View CV
-
   - icon:
       src: /logos/snippycode.png
       alt: SnippyCode logo
     title: SnippyCode
-    details: An active project currently being developed in the Nerdy Technician ecosystem.
+    details: Private, self-hosted snippet management with Monaco editing, search, version history, AI assistance, GitHub sync, roles, and raw links.
     link: /projects/SnippyCode/
     linkText: View Project
 
@@ -97,7 +91,7 @@ features:
       src: /logos/mailbeacon-logo.svg
       alt: MailBeacon logo
     title: MailBeacon
-    details: "A tiny SMTP server for apps that can only shout by email: it routes every message to Gotify, ntfy, Pushover or Apprise."
+    details: "A tiny SMTP server for apps that can only shout by email: it routes alerts to Gotify, ntfy, Pushover, Discord, Slack, Telegram, Apprise or any webhook."
     link: /projects/MailBeacon/
     linkText: View Project
 
@@ -111,6 +105,7 @@ features:
   <a href="/homelab">Homelab</a>
   <a href="/help">Help Projects</a>
   <a href="/contributions">Contributions</a>
+  <a href="/cv/">CV &amp; Expertise</a>
 </nav>
 
 <details class="home-console">
@@ -119,7 +114,7 @@ features:
     <div class="home-console-status">
       <span class="home-console-dot"></span>
       <strong>NERDY TECHNICIAN / ONLINE</strong>
-      <span>8 projects indexed</span>
+      <span>{{ $frontmatter.features.filter((f) => f.link && f.link.startsWith('/projects/')).length }} projects indexed</span>
     </div>
     <div class="home-console-actions">
       <a href="/projects/">`projects` <span>Browse the catalogue</span></a>
