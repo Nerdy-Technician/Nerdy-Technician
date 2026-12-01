@@ -12,7 +12,8 @@
   "github": "JellyGlance/Server",
   "preview": "/screenshots/jellyglance/home.webp",
   "featured": true,
-  "live": "https://jellyglance.com/"
+  "live": "https://jellyglance.com/",
+  "segment": "media"
  },
  {
   "name": "NerdyPress",
@@ -26,7 +27,8 @@
   "live": "https://press.nerdytech.dev/",
   "repository": "https://github.com/Nerdy-Technician/NerdyPress",
   "github": "Nerdy-Technician/NerdyPress",
-  "featured": false
+  "featured": false,
+  "segment": "web"
  },
  {
   "name": "Nerdy-RMMScripts",
@@ -39,7 +41,8 @@
   "docs": "/docs/Nerdy-RMMScripts/",
   "repository": "https://github.com/Nerdy-Technician/Nerdy-RMMScripts",
   "github": "Nerdy-Technician/Nerdy-RMMScripts",
-  "featured": false
+  "featured": false,
+  "segment": "ops"
  },
  {
   "name": "NerdyStore",
@@ -53,7 +56,8 @@
   "live": "https://store.nerdytech.dev/",
   "repository": "https://github.com/Nerdy-Technician/NerdyStore",
   "github": "Nerdy-Technician/NerdyStore",
-  "featured": false
+  "featured": false,
+  "segment": "web"
  },
  {
   "name": "LinuxRMM-Script",
@@ -66,7 +70,8 @@
   "docs": "/docs/LinuxRMMScript/Getting-Started",
   "repository": "https://github.com/Nerdy-Technician/LinuxRMM-Script",
   "github": "Nerdy-Technician/LinuxRMM-Script",
-  "featured": false
+  "featured": false,
+  "segment": "ops"
  },
  {
   "name": "BoilerPlates",
@@ -79,7 +84,8 @@
   "docs": "/docs/BoilerPlates/Getting-Started",
   "repository": "https://github.com/Nerdy-Technician/Boiler-Plates",
   "github": "Nerdy-Technician/Boiler-Plates",
-  "featured": false
+  "featured": false,
+  "segment": "dev"
  },
  {
   "name": "SnippyCode",
@@ -92,7 +98,8 @@
   "docs": "/projects/SnippyCode/",
   "repository": "https://github.com/Nerdy-Technician/SnippyCode",
   "github": "Nerdy-Technician/SnippyCode",
-  "featured": true
+  "featured": true,
+  "segment": "dev"
  },
  {
   "name": "MailBeacon",
@@ -105,7 +112,8 @@
   "docs": "/projects/MailBeacon/",
   "repository": "https://github.com/Nerdy-Technician/MailBeacon",
   "github": "Nerdy-Technician/MailBeacon",
-  "featured": false
+  "featured": false,
+  "segment": "dev"
  },
  {
   "name": "JellyGlance Companion",
@@ -118,7 +126,8 @@
   "docs": "/projects/JellyGlance-Companion/",
   "repository": "https://github.com/JellyGlance/Companion-App",
   "github": "JellyGlance/Companion-App",
-  "featured": true
+  "featured": true,
+  "segment": "media"
  },
  {
   "name": "OpenDeck JellyGlance",
@@ -131,7 +140,8 @@
   "docs": "/projects/OpenDeck-JellyGlance/",
   "repository": "https://github.com/JellyGlance/OpenDeck-JellyGlance",
   "github": "JellyGlance/OpenDeck-JellyGlance",
-  "featured": true
+  "featured": true,
+  "segment": "media"
  },
  {
   "name": "OpenDeck Uptime Kuma",
@@ -144,7 +154,8 @@
   "docs": "/projects/OpenDeck-UptimeKuma/",
   "repository": "https://github.com/Nerdy-Technician/opendeck-uptime-kuma",
   "github": "Nerdy-Technician/opendeck-uptime-kuma",
-  "featured": true
+  "featured": true,
+  "segment": "ops"
  },
  {
   "name": "Reddington Quotes",
@@ -158,6 +169,7 @@
   "live": "https://nerdy-technician.github.io/Reddington-Quotes/",
   "repository": "https://github.com/Nerdy-Technician/Reddington-Quotes",
   "github": "Nerdy-Technician/Reddington-Quotes",
-  "featured": true
+  "featured": true,
+  "segment": "web"
  }
 ]
