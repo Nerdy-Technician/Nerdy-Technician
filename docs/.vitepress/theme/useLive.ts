@@ -1,7 +1,8 @@
 // Live GitHub stats for the site. Starts from the copy fetched at build time
 // (live.json), then refreshes in the visitor's browser from the public GitHub API.
-// The refresh is cached for 30 minutes so normal browsing uses about 4 API calls,
-// well within GitHub's 60/hour anonymous limit. On any failure the build copy stays.
+// A refresh costs about 3 calls plus one per release and per repo outside my account
+// (16 with 12 projects). Results and failures are both cached for 30 minutes, so a
+// visitor stays well within GitHub's 60/hour anonymous limit. On failure the build copy stays.
 import { reactive } from 'vue'
 import BUILD from './live.json'
 import PROJECTS from './projects.json'
@@ -32,7 +33,7 @@ export function refreshLive() {
   started = true
   try {
     const cached = JSON.parse(localStorage.getItem(KEY) || 'null')
-    if (cached && Date.now() - cached.t < TTL) { apply(cached.data); return }
+    if (cached && Date.now() - cached.t < TTL) { if (cached.data) apply(cached.data); return }
   } catch {}
   ;(async () => {
     const projects = PROJECTS as any[]
@@ -59,7 +60,10 @@ export function refreshLive() {
     if (releases.JellyGlance) (data as any).jellyglanceRelease = releases.JellyGlance
     apply(data)
     try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), data })) } catch {}
-  })().catch(() => {})
+  })().catch(() => {
+    // Back off after a failure (usually the rate limit) instead of retrying on every page load.
+    try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), data: null })) } catch {}
+  })
 }
 
 export const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' }) : '')

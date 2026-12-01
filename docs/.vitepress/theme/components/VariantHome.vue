@@ -51,10 +51,18 @@ onMounted(() => {
 })
 onMounted(refreshLive)
 const up = (t: string) => !!live.health?.[t]?.ok
+// e.g. ' + 3 JellyGlance repos', or the full name when there is only one
+const extSummary = (names?: string[]) => {
+  if (!names?.length) return ''
+  if (names.length === 1) return ' + ' + names[0]
+  const byOrg: Record<string, number> = {}
+  for (const n of names) { const o = n.split('/')[0]; byOrg[o] = (byOrg[o] || 0) + 1 }
+  return ' + ' + Object.entries(byOrg).map(([o, c]) => c + ' ' + o + (c === 1 ? ' repo' : ' repos')).join(', ')
+}
 const jgRel = computed(() => live.releases?.JellyGlance || live.jellyglanceRelease)
 const stats = computed(() => [
   { v: live.publicRepos, k: 'Public repos', s: 'github.com/Nerdy-Technician', href: 'https://github.com/Nerdy-Technician?tab=repositories' },
-  { v: live.stars, k: 'Stars across my repos', s: live.ownedRepos + ' own repos' + (live.externalRepos?.length ? ' + ' + live.externalRepos.join(', ') : ''), href: 'https://github.com/Nerdy-Technician?tab=repositories' },
+  { v: live.stars, k: 'Stars across my repos', s: live.ownedRepos + ' own repos' + extSummary(live.externalRepos), href: 'https://github.com/Nerdy-Technician?tab=repositories' },
   { v: live.pushEvents30, k: 'Public pushes · 30 days', s: 'GitHub public events', href: 'https://github.com/Nerdy-Technician' },
   live.repos?.JellyGlance && { v: live.repos.JellyGlance.stars, k: 'JellyGlance stars', s: live.repos.JellyGlance.fullName || 'JellyGlance/Server', href: live.repos.JellyGlance.url },
   jgRel.value && { v: jgRel.value.tag, k: 'Latest JellyGlance release', s: fmtDate(jgRel.value.date), href: jgRel.value.url }
