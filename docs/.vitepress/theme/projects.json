@@ -6,12 +6,14 @@
   "status": "Active",
   "category": "Dashboard",
   "stack": "React \u00b7 Express \u00b7 PostgreSQL",
-  "description": "Jellyfin analytics and media-control dashboard for sessions, users, libraries, statistics, queues, and webhooks.",
+  "description": "Jellyfin analytics and media-control dashboard for live sessions, users, libraries, statistics, download queues, calendars, webhooks, and backups.",
   "docs": "/docs/JellyGlance/",
-  "repository": "https://github.com/Nerdy-Technician/JellyGlance",
-  "github": "Nerdy-Technician/JellyGlance",
+  "repository": "https://github.com/JellyGlance/Server",
+  "github": "JellyGlance/Server",
   "preview": "/screenshots/jellyglance/home.webp",
-  "featured": true
+  "featured": true,
+  "live": "https://jellyglance.com/",
+  "segment": "media"
  },
  {
   "name": "NerdyPress",
@@ -25,7 +27,8 @@
   "live": "https://press.nerdytech.dev/",
   "repository": "https://github.com/Nerdy-Technician/NerdyPress",
   "github": "Nerdy-Technician/NerdyPress",
-  "featured": false
+  "featured": false,
+  "segment": "web"
  },
  {
   "name": "Nerdy-RMMScripts",
@@ -38,7 +41,8 @@
   "docs": "/docs/Nerdy-RMMScripts/",
   "repository": "https://github.com/Nerdy-Technician/Nerdy-RMMScripts",
   "github": "Nerdy-Technician/Nerdy-RMMScripts",
-  "featured": false
+  "featured": false,
+  "segment": "ops"
  },
  {
   "name": "NerdyStore",
@@ -52,7 +56,8 @@
   "live": "https://store.nerdytech.dev/",
   "repository": "https://github.com/Nerdy-Technician/NerdyStore",
   "github": "Nerdy-Technician/NerdyStore",
-  "featured": false
+  "featured": false,
+  "segment": "web"
  },
  {
   "name": "LinuxRMM-Script",
@@ -65,7 +70,8 @@
   "docs": "/docs/LinuxRMMScript/Getting-Started",
   "repository": "https://github.com/Nerdy-Technician/LinuxRMM-Script",
   "github": "Nerdy-Technician/LinuxRMM-Script",
-  "featured": false
+  "featured": false,
+  "segment": "ops"
  },
  {
   "name": "BoilerPlates",
@@ -78,7 +84,8 @@
   "docs": "/docs/BoilerPlates/Getting-Started",
   "repository": "https://github.com/Nerdy-Technician/Boiler-Plates",
   "github": "Nerdy-Technician/Boiler-Plates",
-  "featured": false
+  "featured": false,
+  "segment": "dev"
  },
  {
   "name": "SnippyCode",
@@ -91,7 +98,8 @@
   "docs": "/projects/SnippyCode/",
   "repository": "https://github.com/Nerdy-Technician/SnippyCode",
   "github": "Nerdy-Technician/SnippyCode",
-  "featured": true
+  "featured": true,
+  "segment": "dev"
  },
  {
   "name": "MailBeacon",
@@ -100,10 +108,68 @@
   "status": "Active",
   "category": "Notifications",
   "stack": "TypeScript \u00b7 Node \u00b7 Docker",
-  "description": "A tiny SMTP server for apps that can only shout by email: it routes every message to Gotify, ntfy, Pushover or Apprise.",
+  "description": "A tiny SMTP server for apps that can only shout by email: it routes alerts to Gotify, ntfy, Pushover, Discord, Slack, Telegram, Apprise or any webhook.",
   "docs": "/projects/MailBeacon/",
   "repository": "https://github.com/Nerdy-Technician/MailBeacon",
   "github": "Nerdy-Technician/MailBeacon",
-  "featured": false
+  "featured": false,
+  "segment": "dev"
+ },
+ {
+  "name": "JellyGlance Companion",
+  "slug": "JellyGlance-Companion",
+  "logo": "/logos/jellyglance-icon.webp",
+  "status": "Active",
+  "category": "Android app",
+  "stack": "Kotlin \u00b7 Jetpack Compose \u00b7 Android",
+  "description": "Native Android companion for JellyGlance: streams, stats, Seerr requests, admin tools, home-screen widgets and notifications in your pocket.",
+  "docs": "/projects/JellyGlance-Companion/",
+  "repository": "https://github.com/JellyGlance/Companion-App",
+  "github": "JellyGlance/Companion-App",
+  "featured": true,
+  "segment": "media"
+ },
+ {
+  "name": "OpenDeck JellyGlance",
+  "slug": "OpenDeck-JellyGlance",
+  "logo": "/logos/jellyglance-icon.webp",
+  "status": "Active",
+  "category": "Stream Deck plugin",
+  "stack": "JavaScript \u00b7 Node \u00b7 OpenDeck",
+  "description": "Live JellyGlance widgets on OpenDeck and Stream Deck keys: now playing, library, downloads, requests, health and 36 key types in all.",
+  "docs": "/projects/OpenDeck-JellyGlance/",
+  "repository": "https://github.com/JellyGlance/OpenDeck-JellyGlance",
+  "github": "JellyGlance/OpenDeck-JellyGlance",
+  "featured": true,
+  "segment": "media"
+ },
+ {
+  "name": "OpenDeck Uptime Kuma",
+  "slug": "OpenDeck-UptimeKuma",
+  "logo": "/logos/opendeck-uptime-kuma.svg",
+  "status": "Active",
+  "category": "Stream Deck plugin",
+  "stack": "JavaScript \u00b7 Node \u00b7 OpenDeck",
+  "description": "Uptime Kuma monitor status on OpenDeck and Stream Deck keys, read-only through an API key and the /metrics endpoint.",
+  "docs": "/projects/OpenDeck-UptimeKuma/",
+  "repository": "https://github.com/Nerdy-Technician/opendeck-uptime-kuma",
+  "github": "Nerdy-Technician/opendeck-uptime-kuma",
+  "featured": true,
+  "segment": "ops"
+ },
+ {
+  "name": "Reddington Quotes",
+  "slug": "Reddington-Quotes",
+  "logo": "/logos/reddington-quotes.svg",
+  "status": "Active",
+  "category": "Static API",
+  "stack": "JavaScript \u00b7 Node \u00b7 GitHub Pages",
+  "description": "A static JSON API of Raymond Reddington quotes from The Blacklist, browsable by season and episode and fetchable with curl.",
+  "docs": "/projects/Reddington-Quotes/",
+  "live": "https://nerdy-technician.github.io/Reddington-Quotes/",
+  "repository": "https://github.com/Nerdy-Technician/Reddington-Quotes",
+  "github": "Nerdy-Technician/Reddington-Quotes",
+  "featured": true,
+  "segment": "web"
  }
 ]

@@ -61,7 +61,7 @@ body, .VPContent, .VPSidebar, .VPLocalNav { background-color: #1e1e1e !important
 .vp-doc h1{font-family:'Barlow Condensed'!important;font-weight:700!important;text-transform:uppercase;font-size:52px!important;border:1px solid #c90000;padding:12px 18px!important;display:inline-block}
 .vp-doc h2{counter-increment:ref;font-family:'Barlow Condensed'!important}.vp-doc h2::before{content:'REF-' counter(ref,decimal-leading-zero) ' / ';font-family:'Share Tech Mono';color:#ff4d4d;font-size:14px}
 .vp-doc h3{font-family:'Share Tech Mono'!important;color:#ff4d4d}
-.vp-doc a{color:#fff!important;text-decoration:none!important;border-bottom:1px solid #c90000}.vp-doc a::after{content:' ⌁';color:#ff4d4d}
+.vp-doc a{color:#fff!important;text-decoration:none!important;border-bottom:1px solid #c90000}.vp-doc :is(p,li,td,th,blockquote)>a:not([class])::after{content:' ⌁';color:#ff4d4d}
 .vp-doc ul{list-style:none;padding-left:1.4em}.vp-doc ul>li::before{content:'◇';color:#ff4d4d;margin-left:-1.4em;margin-right:.5em}
 .vp-doc blockquote{border:1px dashed #c90000!important;background:#1e1e1ecc!important;font-family:'Share Tech Mono';position:relative}.vp-doc blockquote::before{content:'NOTE';position:absolute;top:-10px;left:12px;background:#1e1e1e;color:#ff4d4d;font-size:11px;padding:0 6px}
 .custom-block{border-radius:0!important;border:1px dashed #c90000!important;background:#1e1e1ecc!important}.custom-block-title{font-family:'Share Tech Mono';text-transform:uppercase}
@@ -523,3 +523,38 @@ html body { background-color: #1e1e1e !important; background-image: linear-gradi
 .bp-node.tip-r .bp-tip { left: auto; right: 0; translate: 0 4px; } .bp-node.tip-l .bp-tip { left: 0; translate: 0 4px; }
 .bp-node.tip-r.is-hot .bp-tip, .bp-node.tip-r:hover .bp-tip, .bp-node.tip-l.is-hot .bp-tip, .bp-node.tip-l:hover .bp-tip { translate: 0 0; }
 .bp-node .bp-tip { width: 100%; box-sizing: border-box; min-width: 168px; }
+.bp-asof.is-live::before { content: "● "; color: #ff4d4d; }
+
+/* Network diagram layout for the homepage map (desktop). Mobile keeps the node grid. */
+.bp-net .bp-link { fill: none; stroke: #c90000; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 6 4; opacity: .75; animation: bp-flow 1.4s linear infinite; transition: opacity .2s, stroke .2s; }
+.bp-net .bp-trunk { stroke-width: 2.5; stroke-dasharray: none; animation: none; opacity: .9; }
+@keyframes bp-flow { to { stroke-dashoffset: -10; } }
+.bp-net .bp-pk { fill: none; stroke: #ff4d4d; stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: .6 99.4; filter: drop-shadow(0 0 3px #ff2a2a); animation: bp-pk 5.5s linear infinite; }
+@keyframes bp-pk { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+.bp-map.bp-net.has-hot .bp-link { opacity: .3; }
+.bp-map.bp-net.has-hot .bp-link.hot { opacity: 1; stroke: #ff4d4d; stroke-width: 2.5; filter: drop-shadow(0 0 2px #ff2a2a); }
+.bp-map.bp-net.has-hot .bp-pk { opacity: 0; }
+.bp-map.bp-net.has-hot .bp-pk.on { opacity: 1; animation-duration: 1.6s; }
+.bp-sw { position: absolute; z-index: 3; transform: translate(-50%, -50%); width: calc(var(--cw) * .84%); box-sizing: border-box; padding: 6px 8px 7px; background: #151515; border: 1px solid #c90000; border-left-width: 4px; font-family: 'Share Tech Mono', monospace; text-align: left; transition: box-shadow .2s, border-color .2s; }
+.bp-sw b { display: block; font: 700 15px 'Barlow Condensed'; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+.bp-sw small { display: block; font-size: 10px; letter-spacing: .08em; color: #9aa; text-transform: uppercase; }
+.bp-sw .bp-ports { position: absolute; top: 8px; right: 8px; display: flex; gap: 3px; }
+.bp-sw .bp-ports i { width: 7px; height: 7px; background: #3a0000; border: 1px solid #c90000; animation: bp-led 1.6s steps(2, jump-none) infinite; animation-delay: calc(var(--i, 0) * -.3s); }
+.bp-sw .bp-ports i:nth-child(2) { animation-delay: -.5s; } .bp-sw .bp-ports i:nth-child(3) { animation-delay: -1.1s; }
+.bp-sw .bp-ports i.on { background: #ff2a2a; box-shadow: 0 0 6px #ff2a2a; animation: none; }
+.bp-sw.is-hot { border-color: #ff4d4d; box-shadow: 0 0 18px #c9000088; }
+@media (min-width: 961px) {
+  .bp-net .bp-hub { top: 9%; display: flex; align-items: center; gap: 12px; width: auto; transform: translate(-36px, -50%); }
+  .bp-net .bp-hub img { width: 72px; height: 72px; }
+  .bp-net .bp-ring { left: 36px; top: 50%; width: 72px; height: 72px; }
+  .bp-net .bp-hub span { margin: 0; white-space: nowrap; }
+  .bp-net .bp-node { width: calc(var(--cw) * .74%); height: auto; min-height: 54px; box-sizing: border-box; flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; padding: 8px 9px; text-align: left; }
+  .bp-net .bp-node .bp-ico { flex: none; width: 26px; height: 26px; margin: 0; }
+  .bp-net .bp-node .bp-ico img { width: 24px; height: 24px; }
+  .bp-net .bp-nt { display: flex; flex-direction: column; min-width: 0; }
+  .bp-net .bp-node strong { font-size: 14px; line-height: 1.1; overflow-wrap: anywhere; }
+  .bp-net .bp-node small { font-size: 10px; }
+  .bp-net .bp-node .bp-st { position: absolute; top: -9px; right: 6px; margin: 0; padding: 0 5px; font-size: 9px; }
+}
+@media (max-width: 960px) { .bp-sw { display: none; } }
+@media (prefers-reduced-motion: reduce) { .bp-net .bp-link, .bp-net .bp-pk, .bp-sw .bp-ports i { animation: none !important; } .bp-net .bp-pk { display: none; } }

@@ -22,19 +22,19 @@
 
 <section class="store-stats" aria-label="NerdyStore catalog counts">
   <div>
-    <strong>74</strong>
+    <strong>72</strong>
     <span>Nexploy apps</span>
   </div>
   <div>
-    <strong>99</strong>
+    <strong>113</strong>
     <span>Nexterm scripts</span>
   </div>
   <div>
-    <strong>36</strong>
+    <strong>48</strong>
     <span>Nexterm snippets</span>
   </div>
   <div>
-    <strong>31</strong>
+    <strong>66</strong>
     <span>Nexterm themes</span>
   </div>
 </section>

@@ -22,11 +22,11 @@
 
 <section class="rmm-stats" aria-label="Nerdy-RMMScripts project highlights">
   <div>
-    <strong>129+</strong>
+    <strong>200+</strong>
     <span>production-ready automation scripts</span>
   </div>
   <div>
-    <strong>13</strong>
+    <strong>14</strong>
     <span>script categories for faster discovery</span>
   </div>
   <div>

@@ -4,8 +4,8 @@
   "category": "Dashboard",
   "stack": "React \u00b7 Express \u00b7 PostgreSQL",
   "docs": "/docs/JellyGlance/",
-  "repository": "https://github.com/Nerdy-Technician/JellyGlance",
-  "live": ""
+  "repository": "https://github.com/JellyGlance/Server",
+  "live": "https://jellyglance.com/"
  },
  "NerdyPress": {
   "status": "Active",
@@ -62,5 +62,37 @@
   "docs": "/projects/MailBeacon/",
   "repository": "https://github.com/Nerdy-Technician/MailBeacon",
   "live": ""
+ },
+ "JellyGlance Companion": {
+  "status": "Active",
+  "category": "Android app",
+  "stack": "Kotlin \u00b7 Jetpack Compose \u00b7 Android",
+  "docs": "/projects/JellyGlance-Companion/",
+  "repository": "https://github.com/JellyGlance/Companion-App",
+  "live": ""
+ },
+ "OpenDeck JellyGlance": {
+  "status": "Active",
+  "category": "Stream Deck plugin",
+  "stack": "JavaScript \u00b7 Node \u00b7 OpenDeck",
+  "docs": "/projects/OpenDeck-JellyGlance/",
+  "repository": "https://github.com/JellyGlance/OpenDeck-JellyGlance",
+  "live": ""
+ },
+ "OpenDeck Uptime Kuma": {
+  "status": "Active",
+  "category": "Stream Deck plugin",
+  "stack": "JavaScript \u00b7 Node \u00b7 OpenDeck",
+  "docs": "/projects/OpenDeck-UptimeKuma/",
+  "repository": "https://github.com/Nerdy-Technician/opendeck-uptime-kuma",
+  "live": ""
+ },
+ "Reddington Quotes": {
+  "status": "Active",
+  "category": "Static API",
+  "stack": "JavaScript \u00b7 Node \u00b7 GitHub Pages",
+  "docs": "/projects/Reddington-Quotes/",
+  "repository": "https://github.com/Nerdy-Technician/Reddington-Quotes",
+  "live": "https://nerdy-technician.github.io/Reddington-Quotes/"
  }
 }

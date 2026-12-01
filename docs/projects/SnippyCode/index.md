@@ -1,19 +1,20 @@
 ---
 title: SnippyCode
-description: An active project currently being developed by Nerdy Technician.
+description: Private, self-hosted snippet management with Monaco editing, search, version history, AI assistance, GitHub sync, roles, and raw links.
 ---
 
 <section class="store-hero">
   <div>
     <p class="store-eyebrow">
       <img src="/logos/snippycode.png" alt="SnippyCode logo" />
-      Active project
+      Snippet library
     </p>
     <h1>SnippyCode</h1>
     <p>
-      SnippyCode is an active project currently being developed in the Nerdy
-      Technician ecosystem. Follow the repository for the latest source,
-      progress, releases, and contribution details.
+      SnippyCode is a private, self-hosted snippet manager for commands,
+      scripts, docs, raw install links, and team workflows. It pairs a
+      Monaco-based editor with GitHub sync, so a small team can share code
+      without making it public.
     </p>
     <div class="store-actions">
       <a href="https://github.com/Nerdy-Technician/SnippyCode" target="_blank" rel="noopener noreferrer">Open repository</a>
@@ -27,24 +28,41 @@ description: An active project currently being developed by Nerdy Technician.
 
 <div class="store-stats">
   <div>
-    <strong>Active</strong>
-    <span>Project status</span>
+    <strong>Self-hosted</strong>
+    <span>Docker Compose + PostgreSQL</span>
   </div>
   <div>
-    <strong>Open source</strong>
-    <span>Repository model</span>
+    <strong>4 roles</strong>
+    <span>Viewer, Editor, Admin, Owner</span>
   </div>
   <div>
-    <strong>In progress</strong>
-    <span>Development stage</span>
+    <strong>Monaco</strong>
+    <span>Editor with history and diffs</span>
   </div>
 </div>
 
-## Follow Progress
+## Features
 
-The GitHub repository is the source of truth for SnippyCode. Check it for the
-current README, issues, releases, and implementation details as the project
-continues to take shape.
+- First-run owner setup, local accounts with roles, MFA, and optional OIDC login.
+- Monaco editor with language detection, formatting, a command palette, and Markdown doc preview.
+- Collections, language and tag filters, and search across titles, docs, and code.
+- Version history with visual diffs and restore.
+- Per-snippet raw tokens, optional public share pages, and raw links for `curl` installs.
+- Optional server-side runs for bash, Python, and Node snippets, off by default.
+- A `snippycode` CLI for listing, searching, and fetching snippets.
+- AI assist: admins can connect Codex and Claude Code accounts to draft snippet code, docs, and tags.
+- Admin tools: user management, GitHub sync, JSON import/export, Snippet Box migration, audit logs, and secret warnings before saving or syncing.
+
+## Quick Start
+
+```bash
+cp .env.example .env   # set SESSION_SECRET and POSTGRES_PASSWORD
+docker compose up -d
+```
+
+Open `http://localhost:5000` and complete the first-run owner wizard. For production, put a reverse proxy in front of port 5000. The README also covers running the released GHCR image and building locally.
+
+## Useful Links
 
 <div class="store-link-grid">
   <a href="https://github.com/Nerdy-Technician/SnippyCode" target="_blank" rel="noopener noreferrer">
@@ -55,7 +73,7 @@ continues to take shape.
     </span>
     <span>
       <strong>SnippyCode on GitHub</strong>
-      View source, issues, releases, and project progress.
+      Source, releases, setup guide, and issues.
     </span>
   </a>
 </div>

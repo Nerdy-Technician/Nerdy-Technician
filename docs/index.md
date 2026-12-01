@@ -79,17 +79,11 @@ features:
     link: /projects/BoilerPlates/
     linkText: View Project
 
-  - icon: 🧰
-    title: CV & Expertise
-    details: Practical experience across endpoint management, automation, systems deployment, and security awareness.
-    link: /cv/
-    linkText: View CV
-
   - icon:
       src: /logos/snippycode.png
       alt: SnippyCode logo
     title: SnippyCode
-    details: An active project currently being developed in the Nerdy Technician ecosystem.
+    details: Private, self-hosted snippet management with Monaco editing, search, version history, AI assistance, GitHub sync, roles, and raw links.
     link: /projects/SnippyCode/
     linkText: View Project
 
@@ -97,8 +91,40 @@ features:
       src: /logos/mailbeacon-logo.svg
       alt: MailBeacon logo
     title: MailBeacon
-    details: "A tiny SMTP server for apps that can only shout by email: it routes every message to Gotify, ntfy, Pushover or Apprise."
+    details: "A tiny SMTP server for apps that can only shout by email: it routes alerts to Gotify, ntfy, Pushover, Discord, Slack, Telegram, Apprise or any webhook."
     link: /projects/MailBeacon/
+    linkText: View Project
+
+  - icon:
+      src: /logos/jellyglance-icon.webp
+      alt: JellyGlance Companion logo
+    title: JellyGlance Companion
+    details: "Native Android companion for JellyGlance: streams, stats, Seerr requests, admin tools, home-screen widgets and notifications in your pocket."
+    link: /projects/JellyGlance-Companion/
+    linkText: View Project
+
+  - icon:
+      src: /logos/jellyglance-icon.webp
+      alt: OpenDeck JellyGlance logo
+    title: OpenDeck JellyGlance
+    details: "Live JellyGlance widgets on OpenDeck and Stream Deck keys: now playing, library, downloads, requests, health and 36 key types in all."
+    link: /projects/OpenDeck-JellyGlance/
+    linkText: View Project
+
+  - icon:
+      src: /logos/opendeck-uptime-kuma.svg
+      alt: OpenDeck Uptime Kuma logo
+    title: OpenDeck Uptime Kuma
+    details: "Uptime Kuma monitor status on OpenDeck and Stream Deck keys, read-only through an API key and the /metrics endpoint."
+    link: /projects/OpenDeck-UptimeKuma/
+    linkText: View Project
+
+  - icon:
+      src: /logos/reddington-quotes.svg
+      alt: Reddington Quotes logo
+    title: Reddington Quotes
+    details: "A static JSON API of Raymond Reddington quotes from The Blacklist, browsable by season and episode and fetchable with curl."
+    link: /projects/Reddington-Quotes/
     linkText: View Project
 
 ---
@@ -111,6 +137,7 @@ features:
   <a href="/homelab">Homelab</a>
   <a href="/help">Help Projects</a>
   <a href="/contributions">Contributions</a>
+  <a href="/cv/">CV &amp; Expertise</a>
 </nav>
 
 <details class="home-console">
@@ -119,7 +146,7 @@ features:
     <div class="home-console-status">
       <span class="home-console-dot"></span>
       <strong>NERDY TECHNICIAN / ONLINE</strong>
-      <span>8 projects indexed</span>
+      <span>{{ $frontmatter.features.filter((f) => f.link && f.link.startsWith('/projects/')).length }} projects indexed</span>
     </div>
     <div class="home-console-actions">
       <a href="/projects/">`projects` <span>Browse the catalogue</span></a>
