@@ -48,22 +48,27 @@
 
 <div class="jellyglance-feature-grid">
   <article>
-    <strong>Jellyfin Native</strong>
-    <span>Quick Connect login, synced users, libraries, artwork, activity, sessions, posters, and backdrops.</span>
+    <strong>Jellyfin and Emby</strong>
+    <span>Quick Connect login, synced users, libraries, artwork and sessions. Emby installs can import Playback Reporting history, and Jellystat or Tautulli history can be imported too.</span>
   </article>
   <article>
-    <strong>Useful Statistics</strong>
-    <span>Top media, active users, watch-time trends, popular libraries, client usage, days, hours, and activity views.</span>
+    <strong>Statistics and Recaps</strong>
+    <span>Top media, users, libraries and clients, watch-time trends, activity heatmaps, and weekly, monthly and yearly recaps with shareable cards.</span>
   </article>
   <article>
     <strong>Media Stack Aware</strong>
-    <span>Sonarr, Radarr, Lidarr, Bazarr, qBittorrent, Transmission, Deluge, SABnzbd, and NZBGet integrations.</span>
+    <span>Sonarr, Radarr, Lidarr, Bazarr, download clients, Jellyseerr and Overseerr requests, and Wizarr invites.</span>
   </article>
   <article>
     <strong>Operations Ready</strong>
-    <span>Role permissions, API keys, scheduled tasks, logs, backups, download submissions, and webhook notifications.</span>
+    <span>Roles, API keys, OIDC single sign-on, an admin audit trail, scheduled tasks, backups, and notifications by webhook, Discord, Gotify or email newsletter.</span>
   </article>
 </div>
+
+## Apps and Add-ons
+
+- [JellyGlance Companion](/projects/JellyGlance-Companion/): a native Android app with widgets, notifications and the admin tools.
+- [OpenDeck JellyGlance](/projects/OpenDeck-JellyGlance/): live JellyGlance widgets on OpenDeck and Stream Deck keys.
 
 ## Screenshots
 
