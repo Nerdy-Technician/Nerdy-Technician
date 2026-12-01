@@ -6,7 +6,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { GH_USER, summarise, fromList } from '../docs/.vitepress/theme/liveCompute.mjs'
+import { GH_USER, summarise, fromList, repoPath, httpsUrl, clean } from '../docs/.vitepress/theme/liveCompute.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const themeDir = join(root, 'docs/.vitepress/theme')
@@ -35,7 +35,10 @@ async function ghAll(path) {
   return out
 }
 
-async function check(url) {
+// Only https URLs from projects.json are checked; anything else is skipped.
+async function check(value) {
+  const url = httpsUrl(value)
+  if (!url) return undefined
   try {
     const res = await fetch(url, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(10000) })
     return { url, status: res.status, ok: res.ok }
@@ -54,21 +57,22 @@ try {
   const projectRepos = {}
   const releases = {}
   await Promise.all(projects.map(async (p) => {
-    if (!p.github) return
+    const path = repoPath(p.github)
+    if (!path) return
     // Use the owner's repo list when possible; fetch directly for repos under another org.
-    const repo = fromList(ownRepos, p.github) || (await gh(`/repos/${p.github}`))
+    const repo = fromList(ownRepos, p.github) || (await gh(`/repos/${path}`))
     if (!repo) return
     projectRepos[p.name] = repo
-    const rel = await gh(`/repos/${repo.full_name}/releases/latest`).catch(() => null)
+    const rel = await gh(`/repos/${repoPath(repo.full_name) || path}/releases/latest`).catch(() => null)
     if (rel?.tag_name) releases[p.name] = { tag: rel.tag_name, date: rel.published_at, url: rel.html_url }
   }))
 
   const health = {}
-  await Promise.all(projects.filter((p) => p.live).map(async (p) => { health[p.name] = await check(p.live) }))
+  await Promise.all(projects.filter((p) => p.live).map(async (p) => { const h = await check(p.live); if (h) health[p.name] = h }))
 
   const now = new Date()
   const s = summarise(user, ownRepos, projects, projectRepos, events, now.getTime())
-  const live = {
+  const live = clean({
     asOf: now.toISOString(),
     source: 'api.github.com (public endpoints)',
     ...s,
@@ -77,7 +81,7 @@ try {
     // kept for older components
     jellyglanceRelease: releases.JellyGlance || previous.jellyglanceRelease,
     health
-  }
+  })
   await writeFile(outFile, JSON.stringify(live, null, 1) + '\n')
   console.log(`live.json updated: ${live.publicRepos} repos, ${live.stars} stars, ${Object.keys(live.repos).length} projects, ${Object.keys(releases).length} releases`)
 } catch (err) {

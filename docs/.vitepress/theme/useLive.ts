@@ -6,7 +6,7 @@
 import { reactive } from 'vue'
 import BUILD from './live.json'
 import PROJECTS from './projects.json'
-import { GH_USER, summarise, fromList } from './liveCompute.mjs'
+import { GH_USER, summarise, fromList, repoPath, clean } from './liveCompute.mjs'
 
 const KEY = 'nt-live-v2'
 const TTL = 30 * 60 * 1000
@@ -18,7 +18,12 @@ export const buildAsOf: string = (BUILD as any).asOf
 
 let started = false
 
-function apply(data: any) {
+// Browser results are cleaned like the build copy. Site health only comes from the build
+// (a browser can't check other sites), and missing values never overwrite build data.
+function apply(raw: any) {
+  const data: any = clean(raw)
+  delete data.health
+  for (const k of Object.keys(data)) if (data[k] === undefined) delete data[k]
   Object.assign(live, data, { repos: { ...live.repos, ...data.repos }, releases: { ...live.releases, ...data.releases } })
 }
 
@@ -44,15 +49,16 @@ export function refreshLive() {
     ])
     const projectRepos: Record<string, any> = {}
     await Promise.all(projects.map(async (p) => {
-      if (!p.github) return
-      projectRepos[p.name] = fromList(ownRepos, p.github) || (await gh(`/repos/${p.github}`).catch(() => null))
+      const path = repoPath(p.github)
+      if (!path) return
+      projectRepos[p.name] = fromList(ownRepos, p.github) || (await gh(`/repos/${path}`).catch(() => null))
     }))
     // Only re-check releases for projects that had one at build time (keeps calls low).
     const releases: Record<string, any> = {}
     await Promise.all(Object.keys(BUILD.releases || {}).map(async (name) => {
-      const r = projectRepos[name]
-      if (!r) return
-      const rel = await gh(`/repos/${r.full_name}/releases/latest`).catch(() => null)
+      const path = repoPath(projectRepos[name]?.full_name)
+      if (!path) return
+      const rel = await gh(`/repos/${path}/releases/latest`).catch(() => null)
       if (rel?.tag_name) releases[name] = { tag: rel.tag_name, date: rel.published_at, url: rel.html_url }
     }))
     const s = summarise(user, ownRepos, projects, projectRepos, events)
