@@ -35,7 +35,11 @@ export default defineConfig({
           { text: 'SnippyCode', link: '/projects/SnippyCode/' },
           { text: 'NerdyPress', link: '/projects/NerdyPress/' },
           { text: 'NerdyStore', link: '/projects/NerdyStore/' },
-          { text: 'MailBeacon', link: '/projects/MailBeacon/' }
+          { text: 'MailBeacon', link: '/projects/MailBeacon/' },
+          { text: 'JellyGlance Companion', link: '/projects/JellyGlance-Companion/' },
+          { text: 'OpenDeck JellyGlance', link: '/projects/OpenDeck-JellyGlance/' },
+          { text: 'OpenDeck Uptime Kuma', link: '/projects/OpenDeck-UptimeKuma/' },
+          { text: 'Reddington Quotes', link: '/projects/Reddington-Quotes/' }
         ]
       },
       { text: 'Homelab', link: '/homelab' },
@@ -60,6 +64,31 @@ export default defineConfig({
     },
 
     sidebar: {
+      '/projects/JellyGlance-Companion': [
+        { text: 'JellyGlance Companion', items: [
+          { text: 'Overview', link: '/projects/JellyGlance-Companion/' },
+          { text: 'Repository', link: 'https://github.com/JellyGlance/Companion-App' },
+        ] }
+      ],
+      '/projects/OpenDeck-JellyGlance': [
+        { text: 'OpenDeck JellyGlance', items: [
+          { text: 'Overview', link: '/projects/OpenDeck-JellyGlance/' },
+          { text: 'Repository', link: 'https://github.com/JellyGlance/OpenDeck-JellyGlance' },
+        ] }
+      ],
+      '/projects/OpenDeck-UptimeKuma': [
+        { text: 'OpenDeck Uptime Kuma', items: [
+          { text: 'Overview', link: '/projects/OpenDeck-UptimeKuma/' },
+          { text: 'Repository', link: 'https://github.com/Nerdy-Technician/opendeck-uptime-kuma' },
+        ] }
+      ],
+      '/projects/Reddington-Quotes': [
+        { text: 'Reddington Quotes', items: [
+          { text: 'Overview', link: '/projects/Reddington-Quotes/' },
+          { text: 'Live Site', link: 'https://nerdy-technician.github.io/Reddington-Quotes/' },
+          { text: 'Repository', link: 'https://github.com/Nerdy-Technician/Reddington-Quotes' },
+        ] }
+      ],
       '/projects/MailBeacon': [
         { text: 'MailBeacon', items: [
           { text: 'Overview', link: '/projects/MailBeacon/' },

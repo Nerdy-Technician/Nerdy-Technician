@@ -95,6 +95,38 @@ features:
     link: /projects/MailBeacon/
     linkText: View Project
 
+  - icon:
+      src: /logos/jellyglance-icon.webp
+      alt: JellyGlance Companion logo
+    title: JellyGlance Companion
+    details: "Native Android companion for JellyGlance: streams, stats, Seerr requests, admin tools, home-screen widgets and notifications in your pocket."
+    link: /projects/JellyGlance-Companion/
+    linkText: View Project
+
+  - icon:
+      src: /logos/jellyglance-icon.webp
+      alt: OpenDeck JellyGlance logo
+    title: OpenDeck JellyGlance
+    details: "Live JellyGlance widgets on OpenDeck and Stream Deck keys: now playing, library, downloads, requests, health and 36 key types in all."
+    link: /projects/OpenDeck-JellyGlance/
+    linkText: View Project
+
+  - icon:
+      src: /logos/opendeck-uptime-kuma.svg
+      alt: OpenDeck Uptime Kuma logo
+    title: OpenDeck Uptime Kuma
+    details: "Uptime Kuma monitor status on OpenDeck and Stream Deck keys, read-only through an API key and the /metrics endpoint."
+    link: /projects/OpenDeck-UptimeKuma/
+    linkText: View Project
+
+  - icon:
+      src: /logos/reddington-quotes.svg
+      alt: Reddington Quotes logo
+    title: Reddington Quotes
+    details: "A static JSON API of Raymond Reddington quotes from The Blacklist, browsable by season and episode and fetchable with curl."
+    link: /projects/Reddington-Quotes/
+    linkText: View Project
+
 ---
 
 <nav class="home-option-pills" aria-label="Explore Nerdy Technician">

@@ -28,7 +28,8 @@ onMounted(() => {
   let i = 0
   const t = setInterval(() => { typed.value = full.slice(0, ++i); if (i >= full.length) { clearInterval(t); setTimeout(() => (done.value = true), 250) } }, 120)
 })
-const nodePos = (i: number, n: number) => { const a = (i / n) * Math.PI * 2 - Math.PI / 2; return { x: 50 + 38 * Math.cos(a), y: 50 + 38 * Math.sin(a) } }
+// more than 8 nodes: compact cards on a slightly wider ring so they don't overlap
+const nodePos = (i: number, n: number) => { const a = (i / n) * Math.PI * 2 - Math.PI / 2, r = n > 8 ? 41 : 38; return { x: 50 + r * Math.cos(a), y: 50 + r * Math.sin(a) } }
 const hot = ref(-1)
 const nodeState = (t: string) => { const h = live.health?.[t]; return !h ? 'na' : h.ok ? 'up' : 'down' }
 const stateLabel = { up: 'UP', down: 'DOWN', na: '' } as any
@@ -171,7 +172,7 @@ const words = computed(() => String(hero.value.name || '').split(' '))
     <template v-else-if="MODE === 'blueprint'">
       <section class="bp-wrap"><div class="bp-title"><p>DWG NO. NT-001 · NETWORK TOPOLOGY</p><h1>{{ hero.name }}</h1><p class="bp-t">{{ hero.text }}</p><p>{{ hero.tagline }}</p>
         <div class="vh-actions"><a v-for="a in actions" :key="a.text" :href="a.href">[ {{ a.text }} ]</a></div></div>
-        <div class="bp-map" :class="{ 'has-hot': hot >= 0 }"><div v-if="boot" class="bp-boot" role="dialog" aria-label="Boot sequence" @click="endBoot"><div class="bp-boot-bar"><span>nt-001 :: tty0</span><button type="button" @click.stop="endBoot">Skip ⏭</button></div><pre><template v-for="(l, k) in bootLines" :key="k"><span :class="{ ok: l === 'SYSTEM ONLINE' }">{{ l }}</span>
+        <div class="bp-map" :class="{ 'has-hot': hot >= 0, 'is-dense': feats.length > 8 }"><div v-if="boot" class="bp-boot" role="dialog" aria-label="Boot sequence" @click="endBoot"><div class="bp-boot-bar"><span>nt-001 :: tty0</span><button type="button" @click.stop="endBoot">Skip ⏭</button></div><pre><template v-for="(l, k) in bootLines" :key="k"><span :class="{ ok: l === 'SYSTEM ONLINE' }">{{ l }}</span>
 </template><span>{{ bootCur }}</span><i class="bp-caret">█</i></pre><p>click, press any key, or Skip</p></div><div class="bp-sweep" aria-hidden="true"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><circle class="bp-orbit" cx="50" cy="50" r="38" /><circle class="bp-orbit2" cx="50" cy="50" r="44" /><line v-for="(f, i) in feats" :key="f.title" :class="{ hot: hot === i }" x1="50" y1="50" :x2="nodePos(i, feats.length).x" :y2="nodePos(i, feats.length).y" /></svg>
           <template v-for="(f, i) in feats" :key="'p' + f.title"><span v-for="k in 2" :key="k" class="bp-pkt" :class="{ back: k === 2, on: hot === i }" :style="{ '--x': nodePos(i, feats.length).x, '--y': nodePos(i, feats.length).y, animationDelay: (i * 0.37 + k * 1.3) + 's' }" aria-hidden="true"></span></template>
           <div class="bp-hub"><i class="bp-ring" aria-hidden="true"></i><i class="bp-ring r2" aria-hidden="true"></i><img width="110" height="110" fetchpriority="high" :src="avatar" :alt="hero.image?.alt" /><span>core · online</span></div>

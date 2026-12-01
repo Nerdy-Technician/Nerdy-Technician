@@ -106,5 +106,58 @@
   "repository": "https://github.com/Nerdy-Technician/MailBeacon",
   "github": "Nerdy-Technician/MailBeacon",
   "featured": false
+ },
+ {
+  "name": "JellyGlance Companion",
+  "slug": "JellyGlance-Companion",
+  "logo": "/logos/jellyglance-icon.webp",
+  "status": "Active",
+  "category": "Android app",
+  "stack": "Kotlin \u00b7 Jetpack Compose \u00b7 Android",
+  "description": "Native Android companion for JellyGlance: streams, stats, Seerr requests, admin tools, home-screen widgets and notifications in your pocket.",
+  "docs": "/projects/JellyGlance-Companion/",
+  "repository": "https://github.com/JellyGlance/Companion-App",
+  "github": "JellyGlance/Companion-App",
+  "featured": true
+ },
+ {
+  "name": "OpenDeck JellyGlance",
+  "slug": "OpenDeck-JellyGlance",
+  "logo": "/logos/jellyglance-icon.webp",
+  "status": "Active",
+  "category": "Stream Deck plugin",
+  "stack": "JavaScript \u00b7 Node \u00b7 OpenDeck",
+  "description": "Live JellyGlance widgets on OpenDeck and Stream Deck keys: now playing, library, downloads, requests, health and 36 key types in all.",
+  "docs": "/projects/OpenDeck-JellyGlance/",
+  "repository": "https://github.com/JellyGlance/OpenDeck-JellyGlance",
+  "github": "JellyGlance/OpenDeck-JellyGlance",
+  "featured": true
+ },
+ {
+  "name": "OpenDeck Uptime Kuma",
+  "slug": "OpenDeck-UptimeKuma",
+  "logo": "/logos/opendeck-uptime-kuma.svg",
+  "status": "Active",
+  "category": "Stream Deck plugin",
+  "stack": "JavaScript \u00b7 Node \u00b7 OpenDeck",
+  "description": "Uptime Kuma monitor status on OpenDeck and Stream Deck keys, read-only through an API key and the /metrics endpoint.",
+  "docs": "/projects/OpenDeck-UptimeKuma/",
+  "repository": "https://github.com/Nerdy-Technician/opendeck-uptime-kuma",
+  "github": "Nerdy-Technician/opendeck-uptime-kuma",
+  "featured": true
+ },
+ {
+  "name": "Reddington Quotes",
+  "slug": "Reddington-Quotes",
+  "logo": "/logos/reddington-quotes.svg",
+  "status": "Active",
+  "category": "Static API",
+  "stack": "JavaScript \u00b7 Node \u00b7 GitHub Pages",
+  "description": "A static JSON API of Raymond Reddington quotes from The Blacklist, browsable by season and episode and fetchable with curl.",
+  "docs": "/projects/Reddington-Quotes/",
+  "live": "https://nerdy-technician.github.io/Reddington-Quotes/",
+  "repository": "https://github.com/Nerdy-Technician/Reddington-Quotes",
+  "github": "Nerdy-Technician/Reddington-Quotes",
+  "featured": true
  }
 ]

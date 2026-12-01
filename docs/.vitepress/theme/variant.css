@@ -54,6 +54,7 @@ body, .VPContent, .VPSidebar, .VPLocalNav { background-color: #1e1e1e !important
 .bp-node:hover { background: #c90000; } .bp-node img { width: 34px; height: 34px; object-fit: contain; }
 .bp-node strong { font: 700 17px 'Barlow Condensed'; text-transform: uppercase; color: #fff; }
 .bp-node small { font: 11px 'Share Tech Mono'; color: #9aa; }
+@media (min-width: 961px) { .bp-map.is-dense .bp-node { width: 112px; padding: 6px; gap: 0; } .bp-map.is-dense .bp-node img { width: 24px; height: 24px; } .bp-map.is-dense .bp-node strong { font-size: 14px; line-height: 1.1; } .bp-map.is-dense .bp-node small { font-size: 10px; } }
 .bp-legend h2 { font: 700 24px 'Barlow Condensed'; text-transform: uppercase; color: #ff4d4d; border-bottom: 1px dashed #c90000; margin: 30px 0 14px; padding-bottom: 6px; }
 @media (max-width: 960px) { .bp-wrap { grid-template-columns: 1fr; } .bp-map { min-height: 0; aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .bp-map svg, .bp-hub { display: none; } .bp-node { position: static; transform: none; width: auto; } }
 /* BLUEPRINT: technical drawing annotations */
